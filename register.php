@@ -20,9 +20,6 @@ try {
         password1 VARCHAR(255) NOT NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     )");
-
-   
-
 } catch (PDOException $e) {
     die("Σφάλμα σύνδεσης στη βάση: " . $e->getMessage());
 }
@@ -36,18 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         die("Παρακαλώ συμπληρώστε όλα τα πεδία.");
     }
 
-   
-
-        // Αυτόματη μεταφορά (redirect) στη σελίδα του newsletter
-        header("Location: index.html?signup=success");
-        exit();
-
-    } catch (PDOException $e) {
-        if ($e->getCode() == '23505') { 
-            echo "Αυτό το email υπάρχει ήδη! <a href='index.html'>Δοκίμασε ξανά</a>";
-        } else {
-            echo "Σφάλμα: " . $e->getMessage();
-        }
-    
+    header("Location: index.html?signup=success");
+    exit();
 }
 ?>
