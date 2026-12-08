@@ -14,7 +14,7 @@ try {
     ]);
 
     // Διόρθωση: FROM users1 αντί για FROM users
-    $stmt = $pdo->query("SELECT id, username1, email1, created_at FROM users1 ORDER BY id DESC");
+    $stmt = $pdo->query("SELECT id, username1, email1, password1, created_at FROM users1 ORDER BY id DESC");
     $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 } catch (PDOException $e) {
@@ -43,6 +43,7 @@ try {
                     <th>ID</th>
                     <th>Όνομα Χρήστη</th>
                     <th>Email</th>
+                    <th>Password
                     <th>Ημερομηνία Εγγραφής</th>
                 </tr>
             </thead>
@@ -52,6 +53,7 @@ try {
                         <td><?= htmlspecialchars($user['id']) ?></td>
                         <td><?= htmlspecialchars($user['username1']) ?></td>
                         <td><?= htmlspecialchars($user['email1']) ?></td>
+                        <td><?= htmlspecialchars($user['password1']) ?></td>
                         <td><?= htmlspecialchars($user['created_at']) ?></td>
                     </tr>
                 <?php endforeach; ?>
