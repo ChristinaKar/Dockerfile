@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['username'] = $user['username1'];
         $_SESSION['email'] = $user['email1'];
 
-        header("Location: users.php");
+        header("Location: dashboard.php");
         exit();
     } else {
         die("Λάθος email ή κωδικός πρόσβασης.");
