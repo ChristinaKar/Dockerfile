@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-$databaseUrl = getenv('DATABASE_URL');
+$databaseUrl = getenv('Database_URL');
 if (!$databaseUrl) {
     die("Δεν βρέθηκε το DATABASE_URL.");
 }
