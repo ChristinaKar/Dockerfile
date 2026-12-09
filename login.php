@@ -25,15 +25,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         die("Παρακαλώ συμπληρώστε email και κωδικό.");
     }
 
-    // Αναζήτηση χρήστη στη βάση
-    $stmt = $pdo->prepare("SELECT id, username1, password1 FROM users1 WHERE email1 = :email");
+   // Αναζήτηση χρήστη στη βάση
+    $stmt = $pdo->prepare("SELECT id, username1, email1, password1 FROM users1 WHERE email1 = :email");
     $stmt->execute([':email' => $email1]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    // Απλή σύγκριση κωδικού χωρίς κρυπτογράφηση
-    if ($user && $password1 === $user['password1']) {
+    // Απλή σύγκριση κωδικού με κρυπτογράφηση
+    if ($user && password_verify($password1, $user['password1']) ) {
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['username'] = $user['username1'];
+        $_SESSION['email'] = $user['email1'];
 
         header("Location: users.php");
         exit();
