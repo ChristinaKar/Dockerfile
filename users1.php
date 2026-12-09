@@ -48,7 +48,7 @@ if(!isset($_SESSION['is_admin']) || $_SESSION['is_admin'] !== true):
 <?php 
     exit();
 endif;
-$databaseUrl = getenv('DATABASE_URL');
+$databaseUrl = getenv('Database_URL');
 
 if (!$databaseUrl) {
     die("Δεν βρέθηκε το DATABASE_URL.");
